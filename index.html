@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Информатика миссиясы</title>
+<meta name="claude:search" content="5-сыныпқа арналған информатика модулі: алгоритмдер, компьютерлік желілер және ақпаратты кодтау бойынша үш станциялы үш сабақ, ойындар, тесттер мен ұпай. Қазақ тіліндегі станциялық ротация курсы.">
+<style>
+:root{--bg:#f1f0fb;--card:#fff;--ink:#17153b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f0e24;--card:#1e1c40;--ink:#eeedff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f0e24;--card:#1e1c40;--ink:#eeedff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:1rem}
+header{background:linear-gradient(120deg,#4f46e5,#db2777);color:#fff;border-radius:24px;padding:1.2rem}h1{margin:0}progress{width:100%;height:14px}
+button,a.b,select,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid #6366f1;border-radius:14px;padding:.55rem .9rem;max-width:100%}
+button,a.b{cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;margin:.2rem}button[aria-pressed=true]{background:#4f46e5;color:#fff}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
+.c{margin:0;padding:1.4rem 1rem;border:0;border-top:10px solid var(--c);border-radius:22px;box-shadow:0 8px 24px #0002;transition:transform .15s}.c:hover{transform:translateY(-6px)}.c b{display:block;font-size:3.2rem}
+section{background:var(--card);border-radius:22px;padding:.8rem 1.2rem 1.2rem;margin:1rem 0}
+.maze{display:grid;grid-template-columns:repeat(5,3.2rem);gap:4px;justify-content:center}.maze div{height:3.2rem;border-radius:10px;background:var(--bg);font-size:1.9rem;text-align:center}
+label{display:block;margin:.7rem 0}select{display:block;width:100%}footer{text-align:center;margin:1.5rem 0}
+</style></head><body><main>
+<header><h1>🚀 Информатика миссиясы</h1><div id="xp"></div><progress id="p" max="300" value="0"></progress></header>
+<div id="v"></div>
+<footer><button onclick="test('Алдын ала тест')">📝 Алдын ала тест</button><button onclick="test('Қорытынды тест')">🎓 Қорытынды тест</button><button onclick="survey()">💬 Сауалнама</button></footer>
+</main><script>
+const M=[["1-миссия: алгоритмдер","Алгоритм, тармақталу және цикл. «Таңғы дайындық» алгоритмін блок-схемаға бірге салыңдар.","Blockly Games Maze: 1–7 деңгейлерін орындаңдар.","«Робот-дос»: тордағы қазынаға апаратын командаларды жазыңдар (алға, оңға, солға, қайтала). Бір оқушы «робот» болып орындайды, қатені бірге түзетіңдер.",[["Алгоритм деген не?",["Қадамдар реті","Құрылғы","Сурет"],0],["Шарт қай тармақталуда тексеріледі?",["«Егер» командасында","«Басы» блогында","Ешқайсысында"],0],["«4 рет қайтала: 2 қадам» — неше қадам?",["6","8","4"],1]]],["2-миссия: компьютерлік желілер","Желі, сервер, маршрутизатор деген не? Хабарлама пакеттерге бөлініп жіберілетінін талқылаңдар.","Төмендегі «Пакет жинау» ойынында хабарламаны дұрыс ретпен құрастырыңдар.","«Тірі желі»: оқушылар компьютер, маршрутизатор, сервер рөлін алады. Нөмірленген қағаз пакеттерді жеткізіңдер, бір жол жабылса, басқа жол табыңдар.",[["Компьютерлік желі деген не?",["Байланысқан құрылғылар","Бір ғана компьютер","Ойын"],0],["Деректерді желі арасында бағыттайтын құрылғы?",["Принтер","Маршрутизатор","Монитор"],1],["Үлкен хабарлама қалай жіберіледі?",["Пакеттерге бөлініп","Қағазбен","Жіберілмейді"],0]]],["3-миссия: ақпаратты кодтау","Кодтау деген не? Бит пен байт. Екілік санның орындары: 16, 8, 4, 2, 1.","Төмендегі «Екілік шамдар» ойынында берілген сандарды құрастырыңдар.","«Құпия хат»: А=1, Ә=2, Б=3 … кестесін жасап, сөзді екілік кодпен жазыңдар. Басқа топ шешеді.",[["Компьютер ақпаратты қандай цифрлармен кодтайды?",["0 мен 1","1-ден 9-ға дейін","Тек 5"],0],["1 байт неше бит?",["4","8","10"],1],["Екілік 101 ондық жүйеде?",["3","5","101"],1]]]];
+const T=[["Алгоритм дегеніміз не?",["Нәтижеге жеткізетін қадамдар реті","Компьютер бөлшегі","Бағдарлама белгісі"],0],["«Егер жаңбыр жауса, қолшатыр ал» — бұл қандай алгоритм?",["Сызықтық","Тармақталу","Цикл"],1],["«5 рет секір» — бұл не?",["Цикл","Тармақталу","Кодтау"],0],["n = 2. 3 рет: n = n + 4. n = ?",["6","12","14"],2],["Компьютерлік желі деген не?",["Ақпарат алмасатын байланысқан құрылғылар","Бір пернетақта","Файл атауы"],0],["Маршрутизатор не істейді?",["Қағаз басады","Деректерге жол таңдайды","Дыбыс шығарады"],1],["Бір жол үзілсе, пакет не істей алады?",["Басқа жолмен жүре алады","Әрқашан жоғалады","Қағазға айналады"],0],["Ақпаратты кодтау деген не?",["Өшіру","Ақпаратты белгілер арқылы беру","Басып шығару"],1],["1 байт неше бит?",["2","8","16"],1],["Екілік 110 ондық жүйеде?",["6","3","110"],0]];
+const Q=["Станциямен оқу қызықты болды","Тапсырмалар түсінікті болды","Ойын мен ұпай ынталандырды","Симулятор тақырыпты түсінуге көмектесті","Топтық жұмысқа қатыстым","Уақыт жеткілікті болды","Тақырыпты жақсы түсіндім","Тағы осылай оқығым келеді"];
+const $=s=>document.querySelector(s),v=$('#v'),C=['#f97316','#0ea5e9','#22c55e'],I=['🤖','🌐','💡'],N=['Алгоритмдер','Компьютерлік желілер','Ақпаратты кодтау'];
+let S={},n=0,tm,run;try{S=JSON.parse(localStorage.getItem('info2'))||{}}catch(e){}
+function add(k,x){S[k]=Math.max(S[k]||0,x);try{localStorage.setItem('info2',JSON.stringify(S))}catch(e){}hud()}
+const pts=t=>'agqb'.split('').reduce((a,k)=>a+(S[k+t]||0),0);
+function hud(){const x=pts(0)+pts(1)+pts(2);$('#p').value=x;$('#xp').textContent=`⭐ ${x} / 300 · ${x>=240?'🏆 Миссия капитаны':x>=120?'🔭 Зерттеуші':'🌱 Жаңа келген'}`}
+function view(h){clearInterval(tm);clearInterval(run);v.innerHTML=h;scrollTo(0,0)}
+const card=(c,i,t,s,f)=>`<button class="c" style="--c:${c}" onclick="${f}"><b>${i}</b>${t}<br><small>${s}</small></button>`;
+function home(){view('<h2>Тақырыпты таңда 👇</h2><div class="g">'+N.map((t,i)=>card(C[i],I[i],t,`⭐ ${pts(i)} / 100`,`topic(${i})`)).join('')+'</div>')}
+function topic(i){n=i;const d=k=>S[k+n]?'✅ өтілді':'12 минут';view(`<button onclick="home()">← Тақырыптар</button><h2>${I[n]} ${N[n]}</h2><p>Тобыңның станциясын таңда:</p><div class="g">`+card(C[0],'👩‍🏫','А: мұғаліммен',d('a'),'teach()')+card(C[1],'💻','Ә: онлайн ойын',d('g'),'online()')+card(C[2],'🤝','Б: команда',d('b'),'team()')+'</div>')}
+function station(title,body){view(`<button onclick="topic(n)">← Станциялар</button><button onclick="timer()" id="t">⏱ 12:00</button><section><h2>${title}</h2>${body}</section>`)}
+function timer(){clearInterval(tm);let s=720;tm=setInterval(()=>{s--;$('#t').textContent=s>0?`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:'🔔 Ауысыңдар!';if(s<=0)clearInterval(tm)},1000)}
+function teach(){station('👩‍🏫 Мұғаліммен',`<p>${M[n][1]}</p><button onclick="add('a'+n,20);this.textContent='✅ +20 ⭐'">Талқыладық</button>`)}
+function team(){const steps=M[n][3].split(/(?<=[.!?]) /);station('🤝 Командалық тапсырма','<p>Әр қадамды орындап, белгілеңдер:</p>'+steps.map(x=>`<label><input type="checkbox" onchange="tick()"> ${x}</label>`).join('')+'<h3 id="m"></h3>')}
+function tick(){if([...v.querySelectorAll('[type=checkbox]')].every(x=>x.checked)){add('b'+n,20);$('#m').textContent='🎉 Команда жарайды! +20 ⭐'}}
+function online(){station('💻 Онлайн ойын',`<p>1. Ойынды ойна. 2. Викторинаға жауап бер.</p><button onclick="[maze,net,bits][n](0)">🎮 Ойын (+30)</button><button onclick="quiz(0,0)">❓ Викторина (+30)</button>${['<a class="b" target="_blank" rel="noopener" href="https://blockly.games/maze">➕ Blockly Maze</a>','','<a class="b" target="_blank" rel="noopener" href="https://studio.code.org/s/csd5-2020/stage/4/puzzle/2">🎨 Code.org: пиксель суретін код</a><p>Code.org-та 0 мен 1 теріп сурет салыңдар: 0/1 ұяшықтарды өшіріп-жағады. 2 және 3-тапсырманы орындаңдар.</p>'][n]}`)}
+function quiz(i,ok){const q=M[n][4][i];if(!q){add('q'+n,ok*10);return station('🎉 Нәтиже',`<h3>${ok} / 3 дұрыс · ${'⭐'.repeat(ok)}</h3><button onclick="quiz(0,0)">🔁 Қайталау</button>`)}
+station(`❓ ${i+1} / 3`,`<h3>${q[0]}</h3>`+q[1].map((o,j)=>`<button onclick="ans(this,${i},${j},${ok})">${o}</button>`).join('')+'<p id="m"></p>')}
+function ans(b,i,j,ok){const q=M[n][4][i],y=j==q[2];v.querySelectorAll('section button').forEach(x=>x.disabled=true);$('#m').innerHTML=(y?'✅ Дұрыс!':'❌ Дұрыс жауап: '+q[1][q[2]])+` <button onclick="quiz(${i+1},${ok+y})">Келесі →</button>`}
+const L=[[[3,4],[]],[[4,0],[[0,2],[2,4],[2,3],[3,1]]],[[4,4],[[1,4],[1,3],[1,2],[3,0],[3,1],[3,2]]]],A={'⬆':[0,-1],'⬇':[0,1],'⬅':[-1,0],'➡':[1,0]};
+let lv,cmd;
+function maze(l){lv=l;cmd=[];station(`🤖 Роботты жұлдызға жеткіз: ${l+1} / 3`,'<div class="maze"></div><p id="c">Командалар:</p>'+Object.keys(A).map(k=>`<button onclick="push('${k}')">${k}</button>`).join('')+`<button onclick="if(cmd.length)push(cmd.at(-1),2)">🔁 ×3</button><button onclick="maze(lv)">🗑</button><button onclick="go()">▶ Іске қос</button><p id="m"></p>`);grid(0,4)}
+function push(k,t=1){while(t--)cmd.push(k);$('#c').textContent='Командалар: '+cmd.join(' ')}
+function grid(x,y){const [g,w]=L[lv];$('.maze').innerHTML=[...Array(25)].map((_,i)=>{const a=i%5,b=i/5|0;return `<div>${a==x&&b==y?'🤖':a==g[0]&&b==g[1]?'⭐':w.some(q=>q[0]==a&&q[1]==b)?'🧱':''}</div>`}).join('')}
+function go(){clearInterval(run);let x=0,y=4,i=0;grid(x,y);const [g,w]=L[lv];run=setInterval(()=>{const k=cmd[i++];if(k){x+=A[k][0];y+=A[k][1]}const hit=x<0||x>4||y<0||y>4||w.some(q=>q[0]==x&&q[1]==y);if(hit||!k){clearInterval(run);$('#m').textContent=hit?'💥 Соқтығыстың! 🗑 басып, қайта құр.':'Жұлдызға жетпедің. Тағы команда қос.';return}grid(x,y);if(x==g[0]&&y==g[1]){clearInterval(run);if(lv<2){$('#m').innerHTML=`🎉 Жарайсың! <button onclick="maze(${lv+1})">Келесі деңгей →</button>`}else{add('g0',30);$('#m').textContent='🏆 Барлық деңгей өтілді! +30 ⭐'}}},350)}
+const W=['Сәлем!','Бұл','хабарлама','желі','арқылы','келді'];let w=0;
+function net(){w=0;station('📦 Пакеттерді 1-ден бастап бас',[3,0,5,2,4,1].map(k=>`<button onclick="pk(this,${k})">${k+1}: ${W[k]}</button>`).join('')+'<h3 id="m"></h3>')}
+function pk(b,k){if(k!=w){$('#m').textContent='🤔 Реті басқа, қайта көр!';return}w++;b.disabled=true;$('#m').textContent=W.slice(0,w).join(' ');if(w==6){add('g1',30);$('#m').textContent+=' 🎉 +30 ⭐'}}
+const Z=[5,12,19,26];
+function bits(r){if(r==Z.length){add('g2',30);return station('🏆 Бәрі дұрыс!','<p>+30 ⭐</p>')}station(`💡 ${Z[r]} санын құрастыр`,[16,8,4,2,1].map(x=>`<button data-b="${x}" aria-pressed="false" onclick="bit(this,${r})">${x}</button>`).join('')+'<h3 id="m">Қосынды: 0</h3>')}
+function bit(b,r){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');const s=[...v.querySelectorAll('[aria-pressed=true]')].reduce((a,x)=>a+ +x.dataset.b,0);$('#m').textContent='Қосынды: '+s;if(s==Z[r]){v.querySelectorAll('[data-b]').forEach(x=>x.disabled=true);$('#m').innerHTML=`🎉 Дұрыс! <button onclick="bits(${r+1})">Келесі →</button>`}}
+const sel=(i,l,o)=>`<label>${l}<select name="q${i}" required><option value="">Таңда</option>${o}</select></label>`;
+const form=(k,b)=>`<button onclick="home()">← Басты бет</button><section><h2>${k}</h2><form data-k="${k}"><label>Оқушы коды <input name="code" required></label>${b}<button>Дайын ✅</button><p role="status"></p></form></section>`;
+function test(k){view(form(k,T.map((e,i)=>sel(i,e[0],e[1].map((o,j)=>`<option value="${j}">${o}</option>`).join(''))).join('')))}
+function survey(){view(form('Сауалнама','<p>1 – келіспеймін, 5 – толық келісемін</p>'+Q.map((q,i)=>sel(i,q,[1,2,3,4,5].map(x=>`<option>${x}</option>`).join(''))).join('')))}
+v.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=new FormData(f),k=f.dataset.k,a=[...d].slice(1).map(x=>+x[1]);const m=k=='Сауалнама'?a.join(', '):a.filter((x,i)=>x==T[i][2]).length+' / '+T.length;f.querySelector('[role=status]').textContent=`Код: ${d.get('code')}. Нәтиже: ${m}. Мұғалімге көрсетіңіз.`});
+hud();home();
+</script></body></html>
